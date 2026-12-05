@@ -5,7 +5,6 @@
 ## Prerequisites
 
 - Install a Java 17 JDK and make it available as `java` (or set `JAVA_HOME` to its installation directory).
-- Keep the Gradle wrapper files in the checkout, including `gradle/wrapper/gradle-wrapper.jar`.
 
 ## Run
 
@@ -16,7 +15,7 @@ From the repository root, run either desktop frontend:
 ./gradlew :libgdx-desktop:run
 ```
 
-The first command launches the JavaFX app; the second launches the LibGDX desktop app. The Gradle wrapper downloads Gradle 8.14 on first use.
+The first command launches the JavaFX app; the second launches the LibGDX desktop app.
 
 ### Goal
 
