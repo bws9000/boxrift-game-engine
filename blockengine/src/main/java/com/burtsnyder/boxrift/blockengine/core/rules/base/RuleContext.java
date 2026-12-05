@@ -17,8 +17,6 @@ public final class RuleContext {
     private FrameState previousFrame;
 
 
-    private boolean playerIntentThisTick = false;
-    private boolean lateralWhileGrounded = false;
 
     public RuleContext(FrameInput input) {
         this.input = input;
@@ -28,8 +26,6 @@ public final class RuleContext {
         return input;
     }
 
-
-
     public void inhibit(Inhibition i) {
         inhibitions.add(i);
     }
@@ -37,26 +33,6 @@ public final class RuleContext {
     public boolean isInhibited(Inhibition i) {
         return inhibitions.contains(i);
     }
-
-
-
-
-
-    public void markPlayerIntent() {
-        playerIntentThisTick = true;
-    }
-
-/*    public boolean hasPlayerIntentThisTick() {
-        return playerIntentThisTick;
-    }*/
-
-    public void markLateralWhileGrounded() {
-        lateralWhileGrounded = true;
-    }
-
-/*    public boolean lateralWhileGrounded() {
-        return lateralWhileGrounded;
-    }*/
 
 
 
@@ -81,10 +57,15 @@ public final class RuleContext {
 
     public void reset() {
         inhibitions.clear();
-        playerIntentThisTick = false;
-        lateralWhileGrounded = false;
+
         input.clear();
     }
+
+    public static RuleContext test() {
+        return new RuleContext(new FrameInput());
+    }
+
+
 }
 
 
