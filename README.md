@@ -1,5 +1,7 @@
 # Boxrift Block Engine
 
+![Boxrift gameplay screenshot](docs/images/tetris-style-game.png)
+
 ## Prerequisites
 
 - Install a Java 17 JDK and make it available as `java` (or set `JAVA_HOME` to its installation directory).
