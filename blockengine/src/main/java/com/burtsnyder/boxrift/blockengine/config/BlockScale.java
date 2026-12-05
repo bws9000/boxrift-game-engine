@@ -1,5 +1,6 @@
 package com.burtsnyder.boxrift.blockengine.config;
 
+/** Presets pairing a block size in pixels with gravity speed in cells per second. */
 public enum BlockScale {
 
     INSANE_SMALL(5,  20),

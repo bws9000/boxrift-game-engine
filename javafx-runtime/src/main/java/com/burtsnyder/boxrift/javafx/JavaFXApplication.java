@@ -10,8 +10,10 @@ import javafx.scene.Group;
 
 import java.util.concurrent.locks.Lock;
 
+/** Creates the JavaFX scene, registers the game rules, and starts the loop. */
 public class JavaFXApplication extends Application {
 
+    /** Initializes and shows the game in the supplied JavaFX stage. */
     @Override
     public void start(Stage stage) {
 

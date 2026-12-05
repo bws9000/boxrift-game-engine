@@ -5,8 +5,10 @@ import com.burtsnyder.boxrift.blockengine.core.block.Block;
 import com.burtsnyder.boxrift.blockengine.core.block.BlockSetType;
 import java.util.List;
 
+/** Creates pieces in the initial local layout for a selected shape type. */
 public record BoxriftleFactory(BlockSetType type) {
 
+    /** Builds the starting local-coordinate blocks for a shape. */
     private List<Block> localBlocksFor(BlockSetType t) {
         switch (t) {
             case I:
@@ -63,6 +65,7 @@ public record BoxriftleFactory(BlockSetType type) {
         }
     }
 
+    /** Creates a piece at the given grid origin with a {@code null} rotation value. */
     public Boxriftle createAt(Coord origin) {
         var blocks = localBlocksFor(type);
         return new Boxriftle(type, blocks, origin, null);

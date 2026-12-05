@@ -5,6 +5,7 @@ import com.burtsnyder.boxrift.blockengine.core.input.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Turns press/release signals into frame actions with delayed automatic repeat. */
 public class KeyboardInputSystem {
     private final InputBus inputBus;
     private final long das;
@@ -15,6 +16,7 @@ public class KeyboardInputSystem {
     private long firstHeldAt = 0;
     private long lastRepeatAt = 0;
 
+    /** Configures the input bus, initial repeat delay, and repeat interval in milliseconds. */
     public KeyboardInputSystem(InputBus inputBus, long dasMs, long arrMs) {
         this.inputBus = inputBus;
         this.das = dasMs * 1_000_000L;
@@ -23,7 +25,7 @@ public class KeyboardInputSystem {
 
     /**
      * Processes pending {@link InputSignal}s and applies DAS/ARR timing
-     * to generate the actions for this frame.
+     * to generate the actions for this frame. The supplied time is in nanoseconds.
      */
     public List<InputAction> update(long now) {
         List<InputAction> out = new ArrayList<>();
@@ -56,6 +58,7 @@ public class KeyboardInputSystem {
         return out;
     }
 
+    /** Starts tracking a supported held action and its initial press time. */
     private void onPress(InputAction action, long now) {
         switch (action) {
             case MOVE_LEFT, MOVE_RIGHT, SOFT_DOWN, MOVE_UP -> {
@@ -67,6 +70,7 @@ public class KeyboardInputSystem {
         }
     }
 
+    /** Stops tracking the action if it is the one currently held. */
     private void onRelease(InputAction action) {
         if (heldMove == action) {
             heldMove = null;

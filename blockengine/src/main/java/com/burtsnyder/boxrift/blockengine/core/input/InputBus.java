@@ -6,7 +6,9 @@ package com.burtsnyder.boxrift.blockengine.core.input;
  * <a href="https://harddrop.com/wiki/DAS">Hard Drop Wiki</a> for details).
  */
 public interface InputBus {
+    /** Enqueues a signal for the input consumer. */
     void emit(InputSignal signal);
+    /** Retrieves and removes the next signal, or returns {@code null} if empty. */
     InputSignal poll();
 }
 

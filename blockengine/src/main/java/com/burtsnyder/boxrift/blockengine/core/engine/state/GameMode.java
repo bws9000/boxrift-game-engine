@@ -1,6 +1,6 @@
 package com.burtsnyder.boxrift.blockengine.core.engine.state;
 
-//maybe tuning variants that affect transition policies later
+/** Game modes used to select transition-policy durations. */
 public enum GameMode {
     CLASSIC,
     SUPER_DUPER

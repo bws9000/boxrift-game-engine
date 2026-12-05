@@ -15,12 +15,14 @@ import org.slf4j.LoggerFactory;
 import static com.burtsnyder.boxrift.blockengine.core.board.logic.RowLogic.isFullRow;
 import static com.burtsnyder.boxrift.blockengine.core.board.logic.RowLogic.rowAlreadyPending;
 
+/** Marks full rows pending clear and arms a delayed transition for each row. */
 public final class RowClearEligibilityRule extends BaseRule {
 
     private static final Logger log =
             LoggerFactory.getLogger(RowClearEligibilityRule.class);
 
 
+    /** Creates the rule for the supplied game state. */
     public RowClearEligibilityRule(GameState state) {
         super(state);
     }
@@ -35,6 +37,7 @@ public final class RowClearEligibilityRule extends BaseRule {
         return 70;
     }
 
+    /** Finds full, unmarked rows, marks them pending, and starts their clear delays. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
 

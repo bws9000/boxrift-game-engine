@@ -12,11 +12,13 @@ import com.burtsnyder.boxrift.blockengine.core.rules.transitions.VoidKey;
 
 import java.util.Random;
 
+/** Consumes a ready spawn transition and attempts to place a randomly chosen piece. */
 public class SpawnRule extends BaseRule {
 
     private static final VoidKey KEY = VoidKey.INSTANCE;
     private final Random random = new Random();
 
+    /** Creates the rule for the supplied game state. */
     public SpawnRule(GameState state) {
         super(state);
     }
@@ -31,6 +33,7 @@ public class SpawnRule extends BaseRule {
         return 0;
     }
 
+    /** Consumes a ready spawn, selects a random shape, and attempts to add it to the game. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
 

@@ -11,6 +11,7 @@ import com.burtsnyder.boxrift.blockengine.core.rules.LockEligibilityRule;
 import com.burtsnyder.boxrift.blockengine.rules.boxriftGame.*;
 import com.burtsnyder.boxrift.libgdxcore.input.LibGDXKeyboardAdapter;
 
+/** LibGDX lifecycle adapter that configures rules, handles input, and renders the game. */
 public class LibGDXGameLoop extends ApplicationAdapter {
 
     private final int blockSize;
@@ -20,6 +21,7 @@ public class LibGDXGameLoop extends ApplicationAdapter {
     private EngineRunner engine;
     private LibGDXBoxriftleRenderer pieceRenderer;
 
+    /** Creates a loop with dimensions and an input bus; the supplied grid is currently unused. */
     public LibGDXGameLoop(
             int blockSize,
             int col,
@@ -33,6 +35,7 @@ public class LibGDXGameLoop extends ApplicationAdapter {
         this.inputBus = inputBus;
     }
 
+    /** Initializes the engine, rules, renderers, and keyboard adapter. */
     @Override
     public void create() {
 /*        ShapeRenderer debug = new ShapeRenderer();*/
@@ -88,6 +91,7 @@ public class LibGDXGameLoop extends ApplicationAdapter {
         LibGDXKeyboardAdapter.attach(inputBus);
     }
 
+    /** Clears the screen, advances the engine, and draws the grid. */
     @Override
     public void render() {
         Gdx.gl.glClearColor(1, 1, 1, 1);
@@ -97,6 +101,7 @@ public class LibGDXGameLoop extends ApplicationAdapter {
         LibGDXGridRenderer.render(engine.getManager().getState());
     }
 
+    /** Releases the piece and grid renderers. */
     @Override
     public void dispose() {
         pieceRenderer.dispose();

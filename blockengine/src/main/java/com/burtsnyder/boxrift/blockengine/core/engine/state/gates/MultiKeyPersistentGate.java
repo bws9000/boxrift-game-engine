@@ -3,6 +3,7 @@ package com.burtsnyder.boxrift.blockengine.core.engine.state.gates;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Tracks multiple keys independently until they are consumed or reset. */
 public final class MultiKeyPersistentGate<K extends TransitionKey>
         implements TransitionGate<K> {
 

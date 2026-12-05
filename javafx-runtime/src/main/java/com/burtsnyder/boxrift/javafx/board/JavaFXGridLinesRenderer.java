@@ -8,8 +8,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 
+/** Draws transparent, outlined JavaFX rectangles for the grid cells. */
 public final class JavaFXGridLinesRenderer {
 
+    /** Clears the layer and adds the grid outlines. */
     public static void render(Grid grid, Group layer, int blockSize) {
         layer.getChildren().clear();
 

@@ -8,16 +8,19 @@ import com.burtsnyder.boxrift.blockengine.core.block.Block;
 
 import static com.burtsnyder.boxrift.libgdxcore.view.LibGDXGridRenderer.getColor;
 
+/** Renders the active piece with a LibGDX shape renderer. */
 public class LibGDXBoxriftleRenderer implements GameRenderer {
 
     private final int blockSize;
     private final ShapeRenderer shapeRenderer;
 
+    /** Creates a renderer using the given block size in pixels. */
     public LibGDXBoxriftleRenderer(int blockSize) {
         this.blockSize = blockSize;
         this.shapeRenderer = new ShapeRenderer();
     }
 
+    /** Draws the active piece, if one exists, with vertically flipped grid coordinates. */
     @Override
     public void render(GameState state) {
         var piece = state.getActivePiece();
@@ -45,10 +48,12 @@ public class LibGDXBoxriftleRenderer implements GameRenderer {
 
 
 
+    /** Resolves the block's color using the grid renderer's mapping. */
     private Color resolveColor(Block block) {
         return getColor(block);
     }
 
+    /** Releases the underlying LibGDX shape renderer. */
     public void dispose() {
         shapeRenderer.dispose();
     }

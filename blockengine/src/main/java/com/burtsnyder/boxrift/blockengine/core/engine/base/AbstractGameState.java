@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/** Shared mutable board, active-piece, and per-tick data for a game state. */
 public abstract class AbstractGameState {
 
     public long tick = 0;
@@ -29,6 +30,7 @@ public abstract class AbstractGameState {
         this.blockScale = scale;
     }
 
+    /** Returns the configured block scale. */
     public BlockScale blockScale() {
         return blockScale;
     }
@@ -36,6 +38,7 @@ public abstract class AbstractGameState {
     protected final Map<Integer, Long> blinkStartFrame = new HashMap<>();
     //public static final int MAX_BLINK_TICKS = 200;
 
+    /** Returns the grid containing locked blocks. */
     public Grid getGrid() {
         return grid;
     }
@@ -43,10 +46,12 @@ public abstract class AbstractGameState {
     // gravity result for this tick
     protected boolean downwardBlockedThisTick;
 
+    /** Returns the current mode used by transition policies. */
     public GameMode gameMode() {
         return gameMode;
     }
 
+    /** Increments the tick, resets per-tick flags, and records the supplied piece's origin. */
     public void beginTickInternal(Boxriftle activePiece) {
         tick++;
         movedThisTick = false;
@@ -56,15 +61,18 @@ public abstract class AbstractGameState {
                 : null;
     }
 
+    /** Returns whether the active piece can be placed after the requested translation. */
     public boolean canMoveActive(int dx, int dy) {
         if (activePiece == null) return false;
         return grid.canPlace(activePiece.move(dx, dy));
     }
 
+    /** Returns whether the grid can accommodate the candidate piece. */
     public boolean canSpawn(Boxriftle piece) {
         return grid.canPlace(piece);
     }
 
+    /** Returns the default origin near the horizontal center, two rows above the grid. */
     public Coord getDefaultSpawnOrigin() {
         int spawnX = (grid.getWidth() / 2) - 1;
         int spawnY = -2;
@@ -74,26 +82,32 @@ public abstract class AbstractGameState {
 
 
     //active pieces
+    /** Returns the current falling piece, or {@code null} if there is none. */
     public Boxriftle getActivePiece() {
         return activePiece;
     }
 
+    /** Replaces the active piece. */
     public void setActivePiece(Boxriftle piece) {
         this.activePiece = piece;
     }
 
+    /** Removes the active piece from the state. */
     public void clearActivePiece() {
         this.activePiece = null;
     }
 
+    /** Marks the board structure as changed so the collapse rule can process it. */
     public void markStructureDirty() {
         structureDirty = true;
     }
 
+    /** Returns whether the board structure needs collapse processing. */
     public boolean isStructureDirty() {
         return structureDirty;
     }
 
+    /** Clears the structure-dirty flag. */
     public void clearStructureDirty() {
         structureDirty = false;
     }
@@ -103,6 +117,7 @@ public abstract class AbstractGameState {
 
 
 
+    /** Records the tick at which a row's blink began. */
     public void markBlinkStarted(int row, long frame) {
         blinkStartFrame.put(row, frame);
     }
@@ -110,10 +125,12 @@ public abstract class AbstractGameState {
         blinkStartFrame.remove(row);
     }*/
 
+    /** Returns the recorded blink start for a row, if present. */
     public Optional<Long> getBlinkStartFrame(int row) {
         return Optional.ofNullable(blinkStartFrame.get(row));
     }
 
+    /** Advances the transition gates owned by the concrete state. */
     public abstract void tickTransitions();
 }
 

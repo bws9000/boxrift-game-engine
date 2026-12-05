@@ -18,16 +18,19 @@ public abstract class GameLoop {
     protected final GameManager manager;
     protected GameRenderer renderer;
 
+    /** Sets the renderer used by {@link #updateView()}. */
     public void setRenderer(GameRenderer renderer) {
         this.renderer = renderer;
     }
 
+    /** Invokes the configured renderer if present. */
     public void updateView() {
         if (renderer != null) {
             renderer.render(manager.getState());
         }
     }
 
+    /** Creates the loop and a new manager; the supplied grid is currently unused. */
     public GameLoop(int blockSize, int col, int row, InputBus inputBus, Grid grid) {
         this.blockSize = blockSize;
         this.col = col;
@@ -36,10 +39,12 @@ public abstract class GameLoop {
         this.manager = new GameManager(col, row);
     }
 
+    /** Returns the manager that owns this loop's state and rules. */
     public GameManager getManager() {
         return manager;
     }
 
+    /** Starts the platform-specific loop. */
     public abstract void start();
 
 }

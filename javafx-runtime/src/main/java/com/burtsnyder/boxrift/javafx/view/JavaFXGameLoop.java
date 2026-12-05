@@ -15,6 +15,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/** JavaFX animation loop that processes input, ticks the engine, and redraws layers. */
 public class JavaFXGameLoop extends GameLoop {
 
     private final InputBus inputBus;
@@ -25,6 +26,7 @@ public class JavaFXGameLoop extends GameLoop {
     private JavaFXBoxriftleRenderer pieceRenderer;
 
 
+    /** Creates the loop with a default input bus and grid. */
     public JavaFXGameLoop(int blockSize, int col, int row, String gameName) {
         this(
                 blockSize,
@@ -36,6 +38,7 @@ public class JavaFXGameLoop extends GameLoop {
         );
     }
 
+    /** Creates the loop with a supplied input bus; the base loop currently creates its own grid. */
     public JavaFXGameLoop(
             int blockSize,
             int col,
@@ -49,6 +52,7 @@ public class JavaFXGameLoop extends GameLoop {
         this.keyboard = new KeyboardInputSystem(inputBus, 170, 40);
     }
 
+    /** Starts an animation timer that advances and renders the game on each frame. */
     @Override
     public void start() {
         AnimationTimer timer = new AnimationTimer() {
@@ -74,6 +78,7 @@ public class JavaFXGameLoop extends GameLoop {
     }
 
 
+    /** Builds scene layers, installs keyboard input, and shows the stage. */
     public void attach(Stage stage, Group root) {
         lockedLayer = new Group();
         pieceLayer = new Group();
@@ -107,6 +112,7 @@ public class JavaFXGameLoop extends GameLoop {
 
 
 
+    /** Returns the group used to draw the active piece. */
     public Group getPieceLayer() {
         return pieceLayer;
     }

@@ -8,12 +8,15 @@ import com.burtsnyder.boxrift.blockengine.core.input.MinimalInputBus;
 import com.burtsnyder.boxrift.libgdxcore.view.LibGDXGameLoop;
 import org.slf4j.LoggerFactory;
 
+/** Creates the LWJGL3 window and starts the LibGDX game loop. */
 public class DesktopLauncher {
 
+    /** Starts the desktop frontend. */
     public static void main(String[] args) {
         launch();
     }
 
+    /** Configures the window from block settings and creates the application. */
     public static void launch() {
         int gridWidth = BlockConfig.GRID_COLUMNS * BlockConfig.BLOCK_SIZE;
         int gridHeight = BlockConfig.GRID_ROWS * BlockConfig.BLOCK_SIZE;

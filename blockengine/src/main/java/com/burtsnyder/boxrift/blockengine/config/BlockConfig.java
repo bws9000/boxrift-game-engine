@@ -1,6 +1,7 @@
 package com.burtsnyder.boxrift.blockengine.config;
 
 
+/** Default board size, selected scale, derived grid dimensions, and window name. */
 public final class BlockConfig {
 
     // fixed board size

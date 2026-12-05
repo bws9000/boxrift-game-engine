@@ -6,6 +6,7 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleContext;
 import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.LockKey;
 
+/** Consumes a ready lock transition and transfers the active piece to the grid. */
 public class StopAndDisassembleRule extends BaseRule {
 
     @Override
@@ -13,6 +14,7 @@ public class StopAndDisassembleRule extends BaseRule {
         return RuleDomainEnum.RESOLUTION;
     }
 
+    /** Creates the rule for the supplied game state. */
     public StopAndDisassembleRule(GameState state) {
         super(state);
     }
@@ -24,6 +26,7 @@ public class StopAndDisassembleRule extends BaseRule {
 
 
 
+    /** Consumes the active piece's ready lock transition and transfers it to the grid. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
         var piece = state.getActivePiece();

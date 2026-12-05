@@ -10,8 +10,10 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 import com.burtsnyder.boxrift.blockengine.core.block.Block;
 
 
+/** Drops individual blocks into empty cells below until a dirty grid settles. */
 public final class CollapseRule extends BaseRule {
 
+    /** Creates the rule for the supplied game state. */
     public CollapseRule(GameState state) {
         super(state);
     }
@@ -26,6 +28,7 @@ public final class CollapseRule extends BaseRule {
         return 80; // after RowClearRule
     }
 
+    /** Drops unsupported blocks until the grid settles, then clears the dirty flag. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
         if (!state.isStructureDirty()) return;

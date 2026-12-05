@@ -1,5 +1,6 @@
 package com.burtsnyder.boxrift.blockengine.core.rules.transitions.policy;
 
+/** Alternates visibility every {@code periodTicks} ticks from the blink start. */
 public record ToggleBlinkPolicy(int periodTicks) implements BlinkPolicy {
 
     @Override

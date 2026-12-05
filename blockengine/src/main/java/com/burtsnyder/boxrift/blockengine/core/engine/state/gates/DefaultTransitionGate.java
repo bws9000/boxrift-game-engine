@@ -3,6 +3,7 @@ package com.burtsnyder.boxrift.blockengine.core.engine.state.gates;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Single-key gate that resets on a tick when no rule has armed or delayed it. */
 public final class DefaultTransitionGate<K extends TransitionKey>
         implements TransitionGate<K> {
 
@@ -12,6 +13,7 @@ public final class DefaultTransitionGate<K extends TransitionKey>
     // did a rule arm the gate this tick....
     private boolean touchedThisTick = false;
 
+    /** Returns the active state, replacing it when a different key is requested. */
     private TransitionState<K> requireState(K key) {
         if (activeKey == null || !activeKey.equals(key) || activeState == null) {
             activeKey = key;
@@ -84,6 +86,7 @@ public final class DefaultTransitionGate<K extends TransitionKey>
     }
 
 
+    /** Clears the active key and transition state. */
     public void reset() {
         activeKey = null;
         activeState = null;

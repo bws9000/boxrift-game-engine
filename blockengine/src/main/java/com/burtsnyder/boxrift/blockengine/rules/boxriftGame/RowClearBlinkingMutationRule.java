@@ -9,8 +9,10 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.RowClearKey;
 
+/** Arms transitions and marks blocks pending for rows currently found to be full. */
 public final class RowClearBlinkingMutationRule extends BaseRule {
 
+    /** Creates the rule for the supplied game state. */
     public RowClearBlinkingMutationRule(GameState state) {
         super(state);
     }
@@ -25,6 +27,7 @@ public final class RowClearBlinkingMutationRule extends BaseRule {
         return 10;
     }
 
+    /** Arms a gate and marks blocks pending for each full row. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
 
@@ -44,6 +47,7 @@ public final class RowClearBlinkingMutationRule extends BaseRule {
         }
     }
 
+    /** Replaces blocks in the row with copies marked pending clear. */
     private void markRowPending(Grid grid, int y) {
         for (int x = 0; x < grid.getWidth(); x++) {
             var block = grid.peek(x, y);

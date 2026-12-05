@@ -16,6 +16,16 @@ import com.burtsnyder.boxrift.blockengine.core.rules.transitions.VoidKey;
 
 import java.util.List;
 
+/**
+ * Mutable state shared by the rules for one game.
+ *
+ * <p>The inherited state holds the grid, active piece, tick counter, and
+ * other game data. This class also owns transition gates: the spawn and lock
+ * gates track one active key, while the row-clear gate can track several rows
+ * at once. The scheduler advances these gates once during each tick.
+ *
+ * @see com.burtsnyder.boxrift.blockengine.core.rules.RuleScheduler
+ */
 public class GameState extends AbstractGameState {
     //private LockKey lockKey;
 
@@ -28,15 +38,18 @@ public class GameState extends AbstractGameState {
     private final TransitionGate<VoidKey> spawnGate =
             new SingleActiveTransitionGate<>();
 
+    /** Returns the gate coordinating piece spawning. */
     public TransitionGate<VoidKey> spawnGate() {
         return spawnGate;
     }
 
 
+    /** Returns the gate tracking pending row-clear transitions. */
     public TransitionGate<RowClearKey> rowClearGate() {
         return rowClearGate;
     }
 
+    /** Returns the gate coordinating the active piece's lock delay. */
     public TransitionGate<LockKey> lockGate() {
         return lockGate;
     }
@@ -52,6 +65,7 @@ public class GameState extends AbstractGameState {
     private long nextPieceId = 1;
     private long nextGroupId = 1;
 
+    /** Creates a classic-mode state with an empty grid and medium scale. */
     public GameState(int cols, int rows) {
         super(
                 new Grid(cols, rows),
@@ -65,14 +79,17 @@ public class GameState extends AbstractGameState {
         //this.rowClearGate = new RowClearGate(600); // blinker
     }*/
 
+    /** Returns and increments the next group identifier. */
     public long generateNextGroupId() {
         return nextGroupId++;
     }
 
+    /** Returns and increments the next piece identifier. */
     public long generateNextPieceId() {
         return nextPieceId++;
     }
 
+    /** Returns the configured candidate offsets for a rotation. */
     public List<Coord> getRotationMoves() {
         return List.of(
                 new Coord(0, 0),
@@ -83,11 +100,13 @@ public class GameState extends AbstractGameState {
     }
 
 
+    /** Marks that player movement intent occurred in the current tick. */
     public void markPlayerIntentThisTick() {
         movedThisTick = true;
     }
 
 
+    /** Copies the active piece's in-bounds blocks onto the grid and clears it. */
     public void lockActivePieceAndDisassemble() {
 
         if (activePiece == null) {
@@ -110,6 +129,7 @@ public class GameState extends AbstractGameState {
     }
 
 
+    /** Tests whether the active piece can move horizontally by the given amount. */
     public boolean canMoveHorizontally(int dx) {
         var piece = getActivePiece();
         if (piece == null) return false;
@@ -119,6 +139,7 @@ public class GameState extends AbstractGameState {
     }
 
 
+    /** Currently assigns a local flag only; it does not persist a game-over state. */
     public void setGameOver() {
         boolean gameOver = true;
     }

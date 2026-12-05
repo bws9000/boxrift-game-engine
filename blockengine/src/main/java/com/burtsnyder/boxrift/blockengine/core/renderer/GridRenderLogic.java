@@ -6,7 +6,9 @@ import com.burtsnyder.boxrift.blockengine.core.block.Coord;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Converts grid coordinates into pixel rectangles for renderers. */
 public class GridRenderLogic {
+    /** Generates one rectangle per grid cell using the supplied block size. */
     public static List<GridRenderCell> generate(Grid grid, int blockSize) {
         List<GridRenderCell> cells = new ArrayList<>();
         for (int y = 0; y < grid.getHeight(); y++) {

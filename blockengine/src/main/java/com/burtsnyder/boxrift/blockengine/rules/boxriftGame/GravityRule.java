@@ -11,6 +11,7 @@ import java.util.function.LongSupplier;
 
 import static com.burtsnyder.boxrift.blockengine.core.rules.base.RuleContext.Inhibition.GRAVITY;
 
+/** Applies timed downward movement unless gravity is inhibited or locking is active. */
 public class GravityRule extends BaseRule {
 
     private final LongSupplier clockNanos;
@@ -23,6 +24,7 @@ public class GravityRule extends BaseRule {
     }
 
 
+    /** Creates gravity using the system nanosecond clock. */
     public GravityRule(GameState state, int cellsPerSecond) {
         this(state, System::nanoTime, cellsPerSecond);
     }
@@ -44,6 +46,7 @@ public class GravityRule extends BaseRule {
         return 50;
     }
 
+    /** Checks downward movement and advances the piece when the gravity interval permits. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
         var piece = state.getActivePiece();

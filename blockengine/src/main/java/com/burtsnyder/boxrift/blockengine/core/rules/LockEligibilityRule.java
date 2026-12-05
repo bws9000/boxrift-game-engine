@@ -8,8 +8,10 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.LockKey;
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.policy.LockKeyPolicy;
 
+/** Arms and delays the active piece's lock gate while it is grounded. */
 public final class LockEligibilityRule extends BaseRule {
 
+    /** Creates the rule for the supplied game state. */
     public LockEligibilityRule(GameState state) {
         super(state);
     }
@@ -24,6 +26,7 @@ public final class LockEligibilityRule extends BaseRule {
         return 0;
     }
 
+    /** Resets the lock gate when airborne; otherwise arms it and starts the mode's lock delay. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
         var piece = state.getActivePiece();

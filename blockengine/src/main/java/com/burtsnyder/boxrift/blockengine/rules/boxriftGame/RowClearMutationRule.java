@@ -9,8 +9,10 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleContext;
 import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.RowClearKey;
 
+/** Clears each row whose transition is ready and marks the grid structure dirty. */
 public final class RowClearMutationRule extends BaseRule {
 
+    /** Creates the rule for the supplied game state. */
     public RowClearMutationRule(GameState state) {
         super(state);
     }
@@ -25,6 +27,7 @@ public final class RowClearMutationRule extends BaseRule {
         return 80;
     }
 
+    /** Clears ready rows, resets their gates, and marks the structure dirty. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
         Grid grid = state.getGrid();

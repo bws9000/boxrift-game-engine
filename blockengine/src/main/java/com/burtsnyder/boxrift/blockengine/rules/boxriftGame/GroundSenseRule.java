@@ -5,11 +5,13 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.BaseRule;
 import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleContext;
 import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 
+/** Records that gravity is blocked when the active piece cannot move down. */
 public final class GroundSenseRule extends BaseRule {
 
     @Override
     public RuleDomainEnum domain() { return RuleDomainEnum.SENSE; }
 
+    /** Creates the rule for the supplied game state. */
     public GroundSenseRule(GameState state) { super(state); }
 
     @Override
@@ -17,6 +19,7 @@ public final class GroundSenseRule extends BaseRule {
         return Integer.MIN_VALUE;
     }
 
+    /** Marks the current frame blocked when the active piece cannot move down. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
         if (state.getActivePiece() == null) return;

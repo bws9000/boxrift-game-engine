@@ -9,6 +9,7 @@ import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleContext;
 import com.burtsnyder.boxrift.blockengine.core.rules.base.RuleDomainEnum;
 import com.burtsnyder.boxrift.blockengine.core.rules.interfaces.PlayerIntentMovementRule;
 
+/** Attempts a clockwise rotation on an up action, trying small offsets if blocked. */
 public class RotationRule extends BaseRule implements PlayerIntentMovementRule {
 
     @Override
@@ -16,6 +17,7 @@ public class RotationRule extends BaseRule implements PlayerIntentMovementRule {
         return RuleDomainEnum.INTENT;
     }
 
+    /** Creates the rule for the supplied game state. */
     public RotationRule(GameState state) {
         super(state);
     }
@@ -25,6 +27,7 @@ public class RotationRule extends BaseRule implements PlayerIntentMovementRule {
         return 20; // before gravity
     }
 
+    /** Consumes an up action, attempts rotation, and tries offsets when the first placement is blocked. */
     @Override
     public void apply(GameState state, RuleContext ctx) {
 
@@ -67,11 +70,13 @@ public class RotationRule extends BaseRule implements PlayerIntentMovementRule {
         // rotation failed
     }
 
+    /** Currently returns zero; this rule does not track the intent tick. */
     @Override
     public long lastIntentTick() {
         return 0;
     }
 
+    /** Currently performs no action. */
     @Override
     public void onPlayerIntent(GameState state) {
 

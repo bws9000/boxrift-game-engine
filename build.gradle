@@ -12,3 +12,21 @@ subprojects {
         }
     }
 }
+
+// Build one API site for the engine and both desktop frontends.
+gradle.projectsEvaluated {
+    tasks.register('aggregateJavadoc', Javadoc) {
+        description = 'Generates Javadocs for all application modules in docs/javadoc.'
+        group = 'documentation'
+        dependsOn subprojects.collect { it.tasks.named('classes') }
+        source subprojects.collect { it.sourceSets.main.allJava }
+        exclude '**/module-info.java'
+        modularity.inferModulePath = false
+        classpath = files(subprojects.collect { it.sourceSets.main.compileClasspath },
+                subprojects.collect { it.sourceSets.main.output })
+        destinationDir = file("$rootDir/docs/javadoc")
+        options.encoding = 'UTF-8'
+        options.docTitle = 'Boxrift Game Engine API'
+        options.memberLevel = org.gradle.external.javadoc.JavadocMemberLevel.PRIVATE
+    }
+}

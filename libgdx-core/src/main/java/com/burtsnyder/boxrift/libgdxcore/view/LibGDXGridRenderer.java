@@ -10,6 +10,7 @@ import com.burtsnyder.boxrift.blockengine.core.renderer.GridRenderLogic;
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.policy.BlinkPolicy;
 import com.burtsnyder.boxrift.blockengine.core.rules.transitions.policy.ToggleBlinkPolicy;
 
+/** Draws locked blocks, row-clear blinking, and grid outlines using LibGDX. */
 public class LibGDXGridRenderer {
     private static BlinkPolicy blinkPolicy = new ToggleBlinkPolicy(6);
     private static ShapeRenderer shapeRenderer;
@@ -18,12 +19,14 @@ public class LibGDXGridRenderer {
 
     private LibGDXGridRenderer() {}
 
+    /** Stores the grid and block size and creates a shape renderer. */
     public static void init(Grid grid, int blockSize) {
         LibGDXGridRenderer.grid = grid;
         LibGDXGridRenderer.blockSize = blockSize;
         shapeRenderer = new ShapeRenderer();
     }
 
+    /** Draws the configured grid and uses state for blink timing. */
     public static void render(GameState state) {
         if (shapeRenderer == null || grid == null) return;
 
@@ -69,10 +72,12 @@ public class LibGDXGridRenderer {
         shapeRenderer.end();
     }
 
+    /** Resolves a block's logical color. */
     private static Color resolveColor(Block block) {
         return getColor(block);
     }
 
+    /** Converts an engine block color to a LibGDX color. */
     static Color getColor(Block block) {
         return switch (block.color()) {
             case CYAN   -> Color.CYAN;
@@ -85,6 +90,7 @@ public class LibGDXGridRenderer {
         };
     }
 
+    /** Releases the shape renderer if initialized. */
     public static void dispose() {
         if (shapeRenderer != null) {
             shapeRenderer.dispose();

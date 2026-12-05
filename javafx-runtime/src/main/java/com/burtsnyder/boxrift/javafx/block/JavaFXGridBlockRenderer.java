@@ -10,10 +10,12 @@ import javafx.scene.shape.Rectangle;
 
 
 
+/** Draws locked blocks and hides pending-clear blocks during their blink-off phase. */
 public class JavaFXGridBlockRenderer {
     private static final BlinkPolicy blinkPolicy = new ToggleBlinkPolicy(6);
 
 
+    /** Clears and rebuilds the supplied layer from the current grid. */
     public static void render(GameState state, Group layer, int blockSize) {
         layer.getChildren().clear();
 
@@ -51,6 +53,7 @@ public class JavaFXGridBlockRenderer {
 
 
 
+    /** Converts an engine color to a JavaFX color. */
     private static Color toFxColor(BlockSetColor c) {
         return switch (c) {
             case CYAN   -> Color.CYAN;

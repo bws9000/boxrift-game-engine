@@ -9,8 +9,10 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+/** Draws locked grid blocks as JavaFX rectangles, highlighting delaying rows. */
 public class JavaFXGridRenderer {
 
+    /** Adds rectangles for occupied cells to the supplied layer. */
     public static void render(GameState state, Group layer, int blockSize) {
         Grid grid = state.getGrid();
         int rows = grid.getHeight();
@@ -42,6 +44,7 @@ public class JavaFXGridRenderer {
         }
     }
 
+    /** Maps a block's logical color to a JavaFX color. */
     private static Color resolveColor(Block block) {
         return switch (block.color()) {
             case CYAN   -> Color.CYAN;

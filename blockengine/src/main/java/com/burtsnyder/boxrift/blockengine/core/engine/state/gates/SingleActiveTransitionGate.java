@@ -1,5 +1,6 @@
 package com.burtsnyder.boxrift.blockengine.core.engine.state.gates;
 
+/** Tracks one key at a time; a tick resets it unless a rule touched the gate. */
 public final class SingleActiveTransitionGate<K extends TransitionKey>
         implements TransitionGate<K> {
 
@@ -9,6 +10,7 @@ public final class SingleActiveTransitionGate<K extends TransitionKey>
     // eligibility was declared this tick
     private boolean touchedThisTick = false;
 
+    /** Returns the current state, replacing it when a different key is requested. */
     private TransitionState<K> requireState(K key) {
         if (activeKey == null || !activeKey.equals(key)) {
             activeKey = key;
@@ -71,6 +73,7 @@ public final class SingleActiveTransitionGate<K extends TransitionKey>
         }
     }
 
+    /** Clears the active key and state. */
     private void resetAll() {
         activeKey = null;
         activeState = null;

@@ -17,6 +17,7 @@ public final class JavaFXKeyboardAdapter {
     /*private final Map<KeyCode, InputAction> oneShotBindings;*/
     private final Set<KeyCode> pressed = new HashSet<>();
 
+    /** Creates an adapter with the supplied held-key bindings. */
     public JavaFXKeyboardAdapter(InputBus inputBus,
                                  Map<KeyCode, InputAction> holdBindings) {
         this.inputBus = Objects.requireNonNull(inputBus);
@@ -24,6 +25,7 @@ public final class JavaFXKeyboardAdapter {
 /*        this.oneShotBindings = new HashMap<>(oneShotBindings);*/
     }
 
+    /** Installs key handlers and clears the pressed-key set when focus is lost. */
     public void attach(Scene scene, Stage stage) {
         stage.focusedProperty().addListener(
                 (obs, was, is) -> {
@@ -48,6 +50,7 @@ public final class JavaFXKeyboardAdapter {
         });
     }
 
+    /** Installs the default arrow-key bindings. */
     public static void attachDefault(Scene scene, Stage stage, InputBus inputBus) {
         Map<KeyCode, InputAction> hold = Map.of(
                 KeyCode.LEFT,  InputAction.MOVE_LEFT,
